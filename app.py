@@ -1,15 +1,17 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for
 import mysql.connector
 
 app = Flask(__name__)
 
-
 def get_database_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="it_support"
+        host=os.environ.get("DB_HOST"),
+        port=int(os.environ.get("DB_PORT", "4000")),
+        user=os.environ.get("DB_USER"),
+        password=os.environ.get("DB_PASSWORD"),
+        database=os.environ.get("DB_NAME", "it_support"),
+        ssl_disabled=False
     )
 @app.route("/")
 def home():
